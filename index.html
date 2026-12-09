@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHINE AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090914;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px;background:#15152a;
+ border-bottom:1px solid #343451;
+}
+.logo{font-size:27px;font-weight:bold;color:#a78bfa}
+.sub{color:#aaa;font-size:13px;margin-top:5px}
+main{padding:20px;max-width:700px;margin:auto}
+.welcome{
+ margin-top:35px;padding:25px;border-radius:20px;
+ background:linear-gradient(135deg,#292052,#17172e);
+}
+h1{font-size:29px}
+p{color:#c5c5d8;line-height:1.6}
+.tabs{display:flex;gap:10px;margin:20px 0}
+button{
+ border:0;border-radius:12px;padding:13px;
+ background:#292943;color:white;font-size:15px;
+ cursor:pointer;
+}
+button.active,.send{background:#8060ee}
+.panel{
+ background:#171729;padding:18px;
+ border-radius:18px;min-height:250px;
+}
+#messages{display:flex;flex-direction:column;gap:12px}
+.msg{padding:13px;border-radius:13px;max-width:90%;line-height:1.5}
+.user{background:#5944a5;align-self:flex-end}
+.bot{background:#292943;align-self:flex-start}
+.inputrow{display:flex;gap:8px;margin-top:15px}
+input{
+ min-width:0;flex:1;padding:14px;border-radius:12px;
+ border:1px solid #444;background:#10101d;color:white;
+ font-size:15px;
+}
+.send{font-weight:bold}
+.hidden{display:none}
+footer{text-align:center;color:#777;padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">✦ SHINE AI</div>
+ <div class="sub">Your smart personal assistant</div>
+</header>
+
+<main>
+ <section class="welcome">
+  <h1>မင်္ဂလာပါ 👋</h1>
+  <p>SHINE AI မှ ကြိုဆိုပါတယ်။ မေးချင်တာတွေ မေးနိုင်ပါတယ်။</p>
+ </section>
+
+ <div class="tabs">
+  <button class="active" id="chatTab" onclick="showTab('chat')">✦ AI Chat</button>
+  <button id="movieTab" onclick="showTab('movie')">🎬 Movie Finder</button>
+ </div>
+
+ <section class="panel" id="chat">
+  <h3>✦ SHINE AI Chat</h3>
+  <div id="messages">
+   <div class="msg bot">ဟယ်လို! ဘာကူညီပေးရမလဲ။ 😊</div>
+  </div>
+  <div class="inputrow">
+   <input id="question" placeholder="မေးချင်တာ ရေးပါ..." />
+   <button class="send" onclick="sendMessage()">ပို့မယ်</button>
+  </div>
+ </section>
+
+ <section class="panel hidden" id="movie">
+  <h3>🎬 Movie Finder</h3>
+  <p>ရှာချင်တဲ့ ရုပ်ရှင်အမည် သို့မဟုတ် အမျိုးအစားကို ရေးပါ။</p>
+  <div class="inputrow">
+   <input id="movieName" placeholder="ဥပမာ - Indian Horror..." />
+   <button class="send" onclick="findMovie()">ရှာမယ်</button>
+  </div>
+  <div id="movieResult"></div>
+ </section>
+</main>
+
+<footer>SHINE AI © 2026 · Made with ❤️</footer>
+
+<script>
+function showTab(tab){
+ document.getElementById('chat').classList.toggle('hidden',tab!=='chat');
+ document.getElementById('movie').classList.toggle('hidden',tab!=='movie');
+ document.getElementById('chatTab').classList.toggle('active',tab==='chat');
+ document.getElementById('movieTab').classList.toggle('active',tab==='movie');
+}
+
+function sendMessage(){
+ const input=document.getElementById('question');
+ const value=input.value.trim();
+ if(!value)return;
+ const messages=document.getElementById('messages');
+ const user=document.createElement('div');
+ user.className='msg user';
+ user.textContent=value;
+ messages.appendChild(user);
+ const bot=document.createElement('div');
+ bot.className='msg bot';
+ bot.textContent='မေးခွန်းကို လက်ခံရရှိပါပြီ။ AI API ချိတ်ဆက်ပြီးတဲ့အခါ အဖြေတကယ်ထုတ်ပေးနိုင်ပါမယ်။';
+ messages.appendChild(bot);
+ input.value='';
+ messages.scrollTop=messages.scrollHeight;
+}
+
+function findMovie(){
+ const name=document.getElementById('movieName').value.trim();
+ if(!name)return;
+ document.getElementById('movieResult').textContent=
+ 'ရှာဖွေမည့်အကြောင်းအရာ: '+name+'။ Movie Search API ကို နောက်အဆင့်မှာ ချိတ်ဆက်ပေးမယ်။';
+}
+</script>
+</body>
+</html>
